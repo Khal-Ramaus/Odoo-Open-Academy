@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="course_write_unlink_responsible_only" model="ir.rule">
+        <field name="name">Course - Write/Unlink only by Responsible</field>
+        <field name="model_id" ref="openacademy.model_openacademy_course"/>
+        
+        <!-- Berlaku untuk group Manager -->
+        <field name="groups" eval="[(4, ref('openacademy.group_openacademy_manager'))]"/>
+
+        <!-- Hanya membatasi write dan unlink -->
+        <field name="perm_read" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+
+        <!-- Domain: responsible = user OR responsible = False -->
+        <field name="domain_force">
+            ['|', ('responsible_id', '=', False), ('responsible_id', '=', user.id)]
+        </field>
+    </record>
+</odoo>

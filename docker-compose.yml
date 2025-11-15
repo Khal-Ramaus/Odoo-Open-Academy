@@ -1,0 +1,35 @@
+version: '3.1'
+services:
+  web:
+    image: odoo:17.0 # Odoo versi 17.0
+    depends_on:
+      - db
+    ports:
+      - "8070:8069" # Disini menggunakan port 8070 karena 8069 dipakai oleh oddoo yang sudah terinstall di docker
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=password
+      - ODOO_CONF=/etc/odoo/odoo.conf
+      - SERVER_WIDE_MODULES=web
+    volumes:
+      - ./config:/etc/odoo
+      - odoo-web-data:/var/lib/odoo
+      - ./custom-addons:/mnt/extra-addons
+    command: >
+      --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons
+      --load=web,base,web_tour
+
+  db:
+    image: postgres:15 
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_PASSWORD=password 
+      - POSTGRES_USER=odoo 
+    volumes:
+      # Menyimpan data database secara persisten
+      - odoo-db-data:/var/lib/postgresql/data
+
+volumes:
+  odoo-web-data:
+  odoo-db-data:

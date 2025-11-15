@@ -1,0 +1,9 @@
+# Ignore Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore Python cache in subfolders
+models/__pycache__/
+wizards/__pycache__/

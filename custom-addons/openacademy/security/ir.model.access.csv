@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_course_manager,access.course.manager,model_openacademy_course,openacademy.group_openacademy_manager,1,1,1,1
+access_session_manager,access.session.manager,model_openacademy_session,openacademy.group_openacademy_manager,1,1,1,1
+access_course_read_all,access.course.read.all,model_openacademy_course,,1,0,0,0
+access_session_read_all,access.session.read.all,model_openacademy_session,,1,0,0,0
+access_add_attendees_wizard,access.add.attendees.wizard,model_openacademy_add_attendees_wizard,,1,1,1,1
